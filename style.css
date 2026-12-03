@@ -1,0 +1,175 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #111;
+  color: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  padding: 34px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Form */
+
+.user-form {
+  width: 100%;
+  max-width: 432px;
+  background-color: #252525;
+  border: 1px solid #454545;
+  border-radius: 14px;
+  padding: 26px;
+}
+
+.user-form h2 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 19px;
+  gap: 9px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background-color: #393939;
+  border: 1px solid #4b4b4b;
+  border-radius: 6px;
+  padding: 10px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input {
+  height: 36px;
+}
+
+.form-group textarea {
+  height: 77px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #888;
+}
+
+.user-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  border: 1px solid #393939;
+  border-radius: 7px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.user-form button:hover {
+  background-color: #393939;
+  border-color: #666;
+}
+
+/* User Cards */
+
+.users-container {
+  width: 100%;
+  max-width: 950px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.user-card {
+  background-color: #252525;
+  border: 1px solid #454545;
+  border-radius: 14px;
+  padding: 25px 20px;
+  min-height: 265px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  transition: transform 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-5px);
+  border-color: #777;
+}
+
+.user-card img {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #555;
+  margin-bottom: 19px;
+}
+
+.user-card h3 {
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+
+.user-card h4 {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.user-card p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ddd;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .users-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 20px 14px;
+  }
+
+  .users-container {
+    grid-template-columns: 1fr;
+  }
+
+  .user-form {
+    padding: 22px;
+  }
+}
