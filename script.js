@@ -20,19 +20,20 @@ const userManager = {
       bio: bio.value,
       photo: photo.value,
     });
-    this.renderUI()
+
     form.reset();
+    this.renderUI();
   },
   renderUI: function () {
+    document.querySelector(".users-container").innerHTML = "";
     this.users.forEach(function (user) {
-      
       let userCard = document.createElement("div");
       userCard.classList.add("user-card");
 
       let img = document.createElement("img");
       img.src = user.photo;
       img.alt = "John Doe";
-    
+
       let name = document.createElement("h3");
       name.textContent = user.name;
 
@@ -43,13 +44,10 @@ const userManager = {
       description.textContent = user.bio;
 
       userCard.append(img, name, designation, description);
-
       document.querySelector(".users-container").append(userCard);
     });
   },
-  removeUsers: function () {
-    
-  },
+  removeUsers: function () {},
 };
 
 userManager.init();
